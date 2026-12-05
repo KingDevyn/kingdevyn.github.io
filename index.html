@@ -10,6 +10,7 @@
         <meta name ="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta charset="utf-8"/>
+        <meta name="description" content="Portfolio of King Devyn Burke III: 2D and 3D motion design for ads, trade shows and social media, product stills and composites for packaging and web, and the video game The Hydra Experiment." />
 
         <!-- Builtin injector for disabling cache -->
         <meta http-equiv="pragma" content="no-cache"/>
@@ -23,7 +24,7 @@
         <!-- Set the background colour of the document -->
         <style>
             body {
-                background: #0;
+                background: #000; /* hard-coded: the background colour setting came out as the invalid "#0" */
                 color: #cccccc;
                 margin: 0px;
                 padding: 0px;
@@ -73,6 +74,19 @@
                 text-align: center;
             }
             /* END - Custom Runner Styles */
+
+            /* Read by screen readers and search engines, not shown */
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
             
         </style>
 
@@ -102,17 +116,54 @@
             
 
             <!-- Create the canvas element the game draws to -->
-            <canvas id="canvas" width="480" height="480" >
+            <canvas id="canvas" width="480" height="480"  aria-label="Interactive portfolio: a grid of icons, one per work. Arrow keys move between them, Enter opens one and Escape closes it.">
                 
                 <p>Your browser doesn't support HTML5 canvas.</p>
             </canvas>
             
             <!-- Custom PostCanvas code is injected here -->
             
+
+            <!-- Text list of the works for screen readers and search engines.
+                 Keep it in step with the icon structs in scripts/SCRIPTS_ico (sc_ico_create).
+                 tabindex="-1" keeps Tab off these invisible links. -->
+            <nav class="sr-only" aria-label="List of works">
+                <h1>King Devyn Burke III: portfolio</h1>
+                <h2>Videos</h2>
+                <ul>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Titan-Monitor-Stand.mp4">Monitor Stand: ad segment, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Titan.mp4">Surge Protectors: ad segment, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Pop-up-Lantern.mp4">Pop-up Lantern: ad segment, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Ultrapro-Z-Wave.mp4">Light Switch: trade show, 2D/3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/In-Wall-Toggle-Exploded.mp4">Light Switch, exploded view: trade show, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/TV-Mount.mp4">TV Mount: trade show, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Strauto-Reveal.mp4">Air Compressor: reveal trailer, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Utilitech-Coax-Cable.mp4">Coax Cable: overview template, 2D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Amazon-Remote-Ad.mp4">Universal Remote: Amazon ad, 2D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/3-in-1-Lantern.mp4">Flashlight: Amazon ad, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Holiday-Card.mp4">Holiday Card: business to business, 2D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/Foldable-Lamp.mp4">RGB Lamp: social media, 3D motion</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/videos/CC-Sale.mp4">Color Changing Sale: social media, 2D motion</a></li>
+                </ul>
+                <h2>Stills</h2>
+                <ul>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Chandelier-and-Pendants.jpg">Chandelier: package and web, composite</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Pendant-Lights.jpg">Light Fixtures: package and web, composite</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Strauto-Bike.jpg">Air Compressor: package and web, composite</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Turtle-Surge-Protector.jpg">Surge Protector: package, composite</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Strauto-Family.jpg">Air Compressors: package and web, 3D still</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Hex-Lights.jpg">Hex Lights: package and web, 3D still</a></li>
+                    <li><a tabindex="-1" href="https://kingdevyn.github.io/images/Galaxy-Light-Bedroom.jpg">Galaxy Light: package, 3D still</a></li>
+                </ul>
+                <h2>Video game</h2>
+                <ul>
+                    <li><a tabindex="-1" href="https://store.steampowered.com/app/2674640/The_Hydra_Experiment/">The Hydra Experiment: Steam page</a></li>
+                </ul>
+            </nav>
         </div>
 
         <!-- Run the game code -->
-        <script type="text/javascript" src="KingDevynBurkeIIIPortfolio/HTML5 Portfolio OS.js?cachebust=655947331"></script>
+        <script type="text/javascript" src="KingDevynBurkeIIIPortfolio/HTML5 Portfolio OS.js?cachebust=697732173"></script>
 
         <!-- Builtin injector for injecting runner path -->
         

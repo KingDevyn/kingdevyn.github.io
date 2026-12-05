@@ -1,0 +1,3 @@
+# Local only: never publish to the site
+CLAUDE.md
+.claude/
