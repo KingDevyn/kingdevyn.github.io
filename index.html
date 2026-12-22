@@ -116,6 +116,63 @@
 
         <!-- Builtin injector for injecting flurry analytics code -->
         
+        <!-- Fast video: GameMaker copies every video frame from the graphics card to the CPU, byte by
+             byte in JavaScript, and back again, on every game step. This hands the video straight to
+             WebGL instead, and only when it has a new frame. Without WebGL, nothing changes. -->
+        <script>
+            (function () {
+                if (!window.HTMLVideoElement || !HTMLVideoElement.prototype.requestVideoFrameCallback) return;
+                var c2d = CanvasRenderingContext2D.prototype;
+                var drawImage = c2d.drawImage, getImageData = c2d.getImageData;
+                var webgl = false;      // the game is drawing with WebGL
+                var videoCtx = null;    // the runtime's 2D canvas that video frames would go through
+                var video = null, frame = 0, pending = false;
+                var upTex = null, upFrame = -1;
+
+                // Called once per new video frame: note it, and skip the copy to the 2D canvas.
+                c2d.drawImage = function (img) {
+                    if (webgl && img instanceof HTMLVideoElement) {
+                        videoCtx = this;
+                        video = img;
+                        frame++;
+                        return;
+                    }
+                    return drawImage.apply(this, arguments);
+                };
+                // Called on every video_draw(): give the runtime zero bytes to copy.
+                c2d.getImageData = function (x, y, w, h) {
+                    if (videoCtx && this === videoCtx) {
+                        pending = true;
+                        return { width: w, height: h, data: new Uint8ClampedArray(0) };
+                    }
+                    return getImageData.apply(this, arguments);
+                };
+                [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach(function (type) {
+                    if (!type) return;
+                    var gl = type.prototype;
+                    var createTexture = gl.createTexture, texSubImage2D = gl.texSubImage2D;
+                    gl.createTexture = function () {
+                        webgl = true;
+                        return createTexture.call(this);
+                    };
+                    // The upload that follows: send the video itself.
+                    gl.texSubImage2D = function (target, level, x, y, w, h) {
+                        if (pending && arguments.length == 9 && x === 0 && y === 0
+                            && w === video.videoWidth && h === video.videoHeight) {
+                            pending = false;
+                            var tex = this.getParameter(this.TEXTURE_BINDING_2D);
+                            if (tex === upTex && frame === upFrame) return;
+                            if (video.readyState < 2) return;
+                            this.texImage2D(target, level, this.RGBA, this.RGBA, this.UNSIGNED_BYTE, video);
+                            upTex = tex;
+                            upFrame = frame;
+                            return;
+                        }
+                        return texSubImage2D.apply(this, arguments);
+                    };
+                });
+            })();
+        </script>
     </head>
 
     <!-- Custom PostHead code is injected here -->
@@ -270,7 +327,7 @@
         <script>
             (function () {
                 var folder = "KingDevynBurkeIIIPortfolio";
-                var gameSrc = folder + "/HTML5 Portfolio OS.js?cachebust=1928750544";
+                var gameSrc = folder + "/HTML5 Portfolio OS.js?cachebust=2145822926";
                 var JS_SHARE = 0.15; // the script's rough share of the download, until the texture sizes are known
 
                 // Progress of one download, 0 to 1. Without a length, creep towards 1 as bytes arrive.
